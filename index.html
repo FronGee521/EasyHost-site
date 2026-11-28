@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101114">
+<title>Изи Хост (EasyHost) — локальный хостинг сайтов на Android</title>
+<meta name="description" content="Раздавайте HTML, CSS и JS прямо с телефона. Открытый исходный код, без регистрации.">
+<link rel="icon" href="img/easydrop.svg" type="image/svg+xml">
+<style>
+:root{--bg:#101114;--panel:#1a1c21;--line:#272a31;--text:#ecedf0;--muted:#9297a2;--accent:#9be37a;--fill:#7dc95c;--ink:#0f1a0c;--sel:#252b25;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{color:var(--text);font:400 17px/1.6 Roboto,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.03em;text-decoration:none}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);padding:8px 14px;border-radius:99px;font-size:15px;transition:.2s}
+nav a:hover{color:var(--text);background:var(--panel)}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.02;letter-spacing:-.04em;font-weight:800}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:800;margin-bottom:14px}
+.lead{color:var(--muted);max-width:52ch;margin:20px 0 32px;font-size:19px}
+section{padding:72px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid var(--line);transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--muted)}
+.btn.main{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.btn.main:hover{background:var(--fill)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:48px;align-items:center;padding-top:32px}
+.status{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:15px;margin-bottom:22px;transition:color .4s}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--muted);transition:.4s}
+.live .status{color:var(--accent)}
+.live .status i{background:var(--accent);box-shadow:0 0 0 6px rgba(155,227,122,.15)}
+.phone{position:relative;width:min(300px,78vw);aspect-ratio:720/1600;margin:0 auto;border-radius:38px;border:8px solid #000;background:#000;box-shadow:0 0 0 1px var(--line),0 40px 90px rgba(125,201,92,.14);overflow:hidden}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.phone img.on{opacity:1}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border-radius:28px;overflow:hidden;margin-top:36px}
+.feat div{background:var(--panel);padding:28px}
+.feat h3{font-size:19px;margin-bottom:8px}
+.feat p{color:var(--muted);font-size:15.5px}
+/* shots */
+.shots{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.shots figure{width:min(250px,70vw)}
+.shots img{width:100%;border-radius:26px;border:1px solid var(--line);display:block;transition:transform .3s}
+.shots img:hover{transform:translateY(-6px)}
+.shots figcaption{color:var(--muted);font-size:14.5px;margin-top:12px;text-align:center}
+/* steps */
+ol{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:32px;max-width:640px}
+ol li{counter-increment:s;background:var(--panel);border-radius:20px;padding:20px 22px 20px 70px;position:relative}
+ol li::before{content:counter(s);position:absolute;left:20px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--ink);font-weight:800;display:grid;place-items:center}
+ol b{display:block}
+ol span{color:var(--muted);font-size:15.5px}
+/* easydrop */
+.drop{background:var(--accent);color:var(--ink);border-radius:32px;padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;position:relative;overflow:hidden}
+.drop h2{color:var(--ink)}
+.drop p{max-width:46ch}
+.drop .btn{background:var(--ink);color:var(--accent);border-color:var(--ink)}
+.zone{border:2px dashed var(--ink);border-radius:22px;min-height:200px;display:grid;place-items:center;text-align:center;padding:20px;font-weight:700;font-size:20px;animation:pulse 3.2s ease-in-out infinite}
+.zone small{display:block;font-weight:400;font-size:14px;margin-top:6px;opacity:.75}
+@keyframes pulse{50%{transform:scale(.97);background:rgba(15,26,12,.08)}}
+/* downloads */
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:32px}
+.card{background:var(--panel);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.card.sel{background:var(--sel)}
+.card p{color:var(--muted);font-size:15px;flex:1}
+.card small{color:var(--muted);font-size:13px}
+.note{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin-top:28px;color:var(--muted);max-width:68ch}
+.note b{color:var(--text)}
+.soon{color:var(--muted);margin-top:18px;max-width:68ch}
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:15px}
+footer .row{margin-top:16px}
+footer a.btn{color:var(--text)}
+.rv{opacity:0;transform:translateY(18px);transition:.7s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:800px){.hero,.drop{grid-template-columns:1fr}.hero .phone{order:-1;width:min(240px,64vw)}nav a:not(.keep){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#">Изи Хост</a>
+  <nav>
+    <a href="#features">Возможности</a><a href="#addons">Дополнения</a>
+    <a class="keep" href="#download">Скачать</a>
+    <a class="keep" href="https://github.com/FronGee521/EasyHost/">GitHub</a>
+  </nav>
+</header>
+
+<div class="hero" id="top">
+  <div>
+    <div class="status"><i></i><span id="st">Сервер остановлен</span></div>
+    <h1>Свой сайт на телефоне. За минуту.</h1>
+    <p class="lead">Изи Хост раздаёт HTML, CSS и JavaScript прямо с Android. Выберите папку, нажмите «Запуск» и открывайте сайт на любом устройстве в вашей Wi-Fi сети.</p>
+    <div class="row">
+      <a class="btn main" href="downloads/EasyHost.apk" download>Скачать APK</a>
+      <a class="btn" href="https://github.com/FronGee521/EasyHost/">Код на GitHub</a>
+    </div>
+  </div>
+  <div class="phone" aria-label="Скриншоты приложения: сервер остановлен и запущен">
+    <img class="on" src="img/stopped.png" alt="Изи Хост: сервер остановлен">
+    <img src="img/running.png" alt="Изи Хост: сервер работает на 127.0.0.1:8080">
+  </div>
+</div>
+
+<section id="features">
+  <h2 class="rv">Что умеет приложение</h2>
+  <p class="soon rv" style="margin-top:0">Версия 0.1.0. Всё, что описано ниже, есть в исходном коде.</p>
+  <div class="feat rv">
+    <div><h3>Статические сайты</h3><p>HTML, CSS, JavaScript, изображения, шрифты, аудио и видео.</p></div>
+    <div><h3>Папка = проект</h3><p>Выберите корневую папку: каждая вложенная папка с index.html становится отдельным сайтом.</p></div>
+    <div><h3>Ссылка для других устройств</h3><p>Приложение показывает LAN-адрес и копирует его одной кнопкой.</p></div>
+    <div><h3>Большие файлы без тормозов</h3><p>Файлы отдаются потоком и не загружаются целиком в память.</p></div>
+    <div><h3>Свой порт</h3><p>Любой порт от 1024 до 65535. Папка, проект и порт запоминаются.</p></div>
+    <div><h3>Защита путей</h3><p>Сервер отклоняет «..», обратные слеши и NUL в адресе.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="rv">Как начать</h2>
+  <ol class="rv">
+    <li><b>Положите сайт в папку</b><span>Например, Documents/Host/мой-сайт с файлом index.html внутри.</span></li>
+    <li><b>Выберите корневую папку в приложении</b><span>Проекты появятся в списке «Мои проекты».</span></li>
+    <li><b>Нажмите «Запуск»</b><span>«Открыть» покажет сайт на этом телефоне, «LAN» скопирует адрес для компьютера или другого телефона.</span></li>
+  </ol>
+  <div class="shots rv">
+    <figure><img src="img/stopped.png" alt="Главный экран" loading="lazy"><figcaption>Главный экран</figcaption></figure>
+    <figure><img src="img/running.png" alt="Сервер запущен" loading="lazy"><figcaption>Сервер работает, виден LAN-адрес</figcaption></figure>
+    <figure><img src="img/settings.png" alt="Настройки порта" loading="lazy"><figcaption>Настройка порта</figcaption></figure>
+  </div>
+</section>
+
+<section id="addons">
+  <h2 class="rv">Готовые дополнения</h2>
+  <p class="soon rv" style="margin-top:0;margin-bottom:28px">Готовые сайты для Изи Хост: скачали, положили в папку, запустили.</p>
+  <div class="drop rv">
+    <div>
+      <h2>EasyDrop</h2>
+      <p>Обмен файлами между устройствами в одной сети. Откройте страницу на компьютере, перетащите файлы, и они сохранятся на телефоне. Скачать их можно с любого устройства.</p>
+      <p style="margin:14px 0 26px">Работает через встроенный API приложения: список, загрузка, скачивание и удаление файлов.</p>
+      <a class="btn" href="downloads/EasyDrop.zip" download>Скачать EasyDrop.zip</a>
+    </div>
+    <div class="zone"><div>Бросьте файлы сюда<small>Распакуйте архив в папку Host и запустите проект EasyDrop</small></div></div>
+  </div>
+</section>
+
+<section id="download">
+  <h2 class="rv">Скачать</h2>
+  <div class="dl rv">
+    <div class="card sel"><h3>Приложение (APK)</h3><p>Версия 0.1.0 для Android 8.0 и новее. Это debug-сборка: разрешите установку из неизвестных источников.</p><a class="btn main" href="downloads/EasyHost.apk" download>Скачать APK</a></div>
+    <div class="card"><h3>EasyDrop</h3><p>Готовое дополнение для обмена файлами по сети.</p><a class="btn" href="downloads/EasyDrop.zip" download>Скачать ZIP</a></div>
+    <div class="card"><h3>Исходники</h3><p>Проект Android Studio: Kotlin, Jetpack Compose, NanoHTTPD. Лицензию уточняйте в репозитории.</p><a class="btn" href="downloads/EasyHost-source.zip" download>Скачать ZIP</a></div>
+  </div>
+  <div class="row" style="margin-top:20px">
+    <a class="btn" href="https://rookieenough.github.io/Orion-Data/app/?id=easyhost">Изи Хост в Orion Store</a>
+  </div>
+  <div class="note rv"><b>Честно о версии 0.1.0.</b> PHP пока не исполняется (сервер отвечает 501). Чат на WebSocket не включён. Сервер работает, пока приложение открыто, поэтому не сворачивайте его во время тестов. Эти функции в планах.</div>
+</section>
+</div>
+
+<footer>
+<div class="wrap">
+  <p>Изи Хост сделал FronGee521. Проект открыт, идеи и баги приносите в Issues.</p>
+  <div class="row">
+    <a class="btn" href="https://github.com/FronGee521">Профиль FronGee521</a>
+    <a class="btn" href="https://github.com/FronGee521/EasyHost/">Репозиторий EasyHost</a>
+    <a class="btn" href="https://rookieenough.github.io/Orion-Data/app/?id=easyhost">Orion Store</a>
+  </div>
+</div>
+</footer>
+
+<script>
+const imgs=document.querySelectorAll('.phone img'),hero=document.getElementById('top'),st=document.getElementById('st');
+let i=0;
+setInterval(()=>{i^=1;imgs.forEach((m,k)=>m.classList.toggle('on',k===i));
+hero.classList.toggle('live',i===1);st.textContent=i?'Сервер работает':'Сервер остановлен'},3600);
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(n=>io.observe(n));
+</script>
+</body>
+</html>
