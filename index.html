@@ -29,6 +29,8 @@ section{padding:72px 0}
 .btn.main{background:var(--accent);color:var(--ink);border-color:var(--accent)}
 .btn.main:hover{background:var(--fill)}
 .row{display:flex;gap:12px;flex-wrap:wrap}
+.lang{font:600 14px/1 inherit;font-family:inherit;color:var(--text);background:transparent;border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;transition:.2s;margin-left:4px}
+.lang:hover{border-color:var(--muted);background:var(--panel)}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:48px;align-items:center;padding-top:32px}
 .status{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:15px;margin-bottom:22px;transition:color .4s}
@@ -84,101 +86,157 @@ footer a.btn{color:var(--text)}
 <body>
 <div class="wrap">
 <header>
-  <a class="logo" href="#">Изи Хост</a>
+  <a class="logo" href="#" data-i18n="logo">Изи Хост</a>
   <nav>
-    <a href="#features">Возможности</a><a href="#addons">Дополнения</a>
-    <a class="keep" href="#download">Скачать</a>
+    <a href="#features" data-i18n="nav_features">Возможности</a><a href="#addons" data-i18n="nav_addons">Дополнения</a>
+    <a class="keep" href="#download" data-i18n="nav_download">Скачать</a>
     <a class="keep" href="https://github.com/FronGee521/EasyHost/">GitHub</a>
+    <button class="lang keep" id="lang" type="button" aria-label="Switch language">EN</button>
   </nav>
 </header>
 
 <div class="hero" id="top">
   <div>
     <div class="status"><i></i><span id="st">Сервер остановлен</span></div>
-    <h1>Свой сайт на телефоне. За минуту.</h1>
-    <p class="lead">Изи Хост раздаёт HTML, CSS и JavaScript прямо с Android. Выберите папку, нажмите «Запуск» и открывайте сайт на любом устройстве в вашей Wi-Fi сети.</p>
+    <h1 data-i18n="h1">Свой сайт на телефоне. За минуту.</h1>
+    <p class="lead" data-i18n="lead">Изи Хост раздаёт HTML, CSS и JavaScript прямо с Android. Выберите папку, запустите сервер и открывайте сайт на любом устройстве в вашей Wi-Fi сети.</p>
     <div class="row">
-      <a class="btn main" href="downloads/EasyHost.apk" download>Скачать APK</a>
-      <a class="btn" href="https://github.com/FronGee521/EasyHost/">Код на GitHub</a>
+      <a class="btn main" href="downloads/EasyHost.apk" download data-i18n="btn_apk">Скачать APK</a>
+      <a class="btn" href="https://github.com/FronGee521/EasyHost/" data-i18n="btn_code">Код на GitHub</a>
     </div>
   </div>
-  <div class="phone" aria-label="Скриншоты приложения: сервер остановлен и запущен">
-    <img class="on" src="img/stopped.png" alt="Изи Хост: сервер остановлен">
-    <img src="img/running.png" alt="Изи Хост: сервер работает на 127.0.0.1:8080">
+  <div class="phone" data-i18n-label="phone_label" aria-label="Скриншоты приложения: сервер остановлен и запущен">
+    <img class="on" src="img/stopped.png" data-i18n-alt="alt_stopped" alt="Изи Хост: сервер остановлен">
+    <img src="img/running.png" data-i18n-alt="alt_running" alt="Изи Хост: сервер работает">
   </div>
 </div>
 
 <section id="features">
-  <h2 class="rv">Что умеет приложение</h2>
-  <p class="soon rv" style="margin-top:0">Версия 0.1.0. Всё, что описано ниже, есть в исходном коде.</p>
+  <h2 class="rv" data-i18n="feat_h">Что умеет приложение</h2>
+  <p class="soon rv" style="margin-top:0" data-i18n="feat_sub">Всё, что нужно, чтобы раздавать свои сайты прямо с телефона.</p>
   <div class="feat rv">
-    <div><h3>Статические сайты</h3><p>HTML, CSS, JavaScript, изображения, шрифты, аудио и видео.</p></div>
-    <div><h3>Папка = проект</h3><p>Выберите корневую папку: каждая вложенная папка с index.html становится отдельным сайтом.</p></div>
-    <div><h3>Ссылка для других устройств</h3><p>Приложение показывает LAN-адрес и копирует его одной кнопкой.</p></div>
-    <div><h3>Большие файлы без тормозов</h3><p>Файлы отдаются потоком и не загружаются целиком в память.</p></div>
-    <div><h3>Свой порт</h3><p>Любой порт от 1024 до 65535. Папка, проект и порт запоминаются.</p></div>
-    <div><h3>Защита путей</h3><p>Сервер отклоняет «..», обратные слеши и NUL в адресе.</p></div>
+    <div><h3 data-i18n="f1_h">Статические сайты</h3><p data-i18n="f1_p">HTML, CSS, JavaScript, изображения, шрифты, аудио и видео.</p></div>
+    <div><h3 data-i18n="f2_h">Папка = проект</h3><p data-i18n="f2_p">Выберите корневую папку: каждая вложенная папка с index.html становится отдельным сайтом.</p></div>
+    <div><h3 data-i18n="f3_h">Ссылка для других устройств</h3><p data-i18n="f3_p">Приложение показывает адрес в локальной сети, и его можно скопировать одной кнопкой.</p></div>
+    <div><h3 data-i18n="f4_h">Большие файлы без тормозов</h3><p data-i18n="f4_p">Файлы отдаются потоком и не загружаются целиком в память.</p></div>
+    <div><h3 data-i18n="f5_h">Свой порт</h3><p data-i18n="f5_p">Порт можно выбрать самому. Папка, проект и порт запоминаются.</p></div>
+    <div><h3 data-i18n="f6_h">Безопасная раздача</h3><p data-i18n="f6_p">Сервер отклоняет подозрительные адреса и не выходит за пределы выбранной папки.</p></div>
   </div>
 </section>
 
 <section>
-  <h2 class="rv">Как начать</h2>
+  <h2 class="rv" data-i18n="how_h">Как начать</h2>
   <ol class="rv">
-    <li><b>Положите сайт в папку</b><span>Например, Documents/Host/мой-сайт с файлом index.html внутри.</span></li>
-    <li><b>Выберите корневую папку в приложении</b><span>Проекты появятся в списке «Мои проекты».</span></li>
-    <li><b>Нажмите «Запуск»</b><span>«Открыть» покажет сайт на этом телефоне, «LAN» скопирует адрес для компьютера или другого телефона.</span></li>
+    <li><b data-i18n="s1_h">Положите сайт в папку</b><span data-i18n="s1_p">Например, Documents/Host/мой-сайт с файлом index.html внутри.</span></li>
+    <li><b data-i18n="s2_h">Выберите корневую папку в приложении</b><span data-i18n="s2_p">Ваши проекты появятся в списке.</span></li>
+    <li><b data-i18n="s3_h">Запустите сервер</b><span data-i18n="s3_p">Откройте сайт на этом телефоне или скопируйте адрес для компьютера или другого телефона.</span></li>
   </ol>
   <div class="shots rv">
-    <figure><img src="img/stopped.png" alt="Главный экран" loading="lazy"><figcaption>Главный экран</figcaption></figure>
-    <figure><img src="img/running.png" alt="Сервер запущен" loading="lazy"><figcaption>Сервер работает, виден LAN-адрес</figcaption></figure>
-    <figure><img src="img/settings.png" alt="Настройки порта" loading="lazy"><figcaption>Настройка порта</figcaption></figure>
+    <figure><img src="img/stopped.png" data-i18n-alt="sh1_alt" alt="Главный экран" loading="lazy"><figcaption data-i18n="sh1">Главный экран</figcaption></figure>
+    <figure><img src="img/running.png" data-i18n-alt="sh2_alt" alt="Сервер запущен" loading="lazy"><figcaption data-i18n="sh2">Сервер работает</figcaption></figure>
+    <figure><img src="img/settings.png" data-i18n-alt="sh3_alt" alt="Настройки" loading="lazy"><figcaption data-i18n="sh3">Настройки</figcaption></figure>
   </div>
 </section>
 
 <section id="addons">
-  <h2 class="rv">Готовые дополнения</h2>
-  <p class="soon rv" style="margin-top:0;margin-bottom:28px">Готовые сайты для Изи Хост: скачали, положили в папку, запустили.</p>
+  <h2 class="rv" data-i18n="add_h">Готовые дополнения</h2>
+  <p class="soon rv" style="margin-top:0;margin-bottom:28px" data-i18n="add_sub">Готовые сайты для Изи Хост: скачали, положили в папку, запустили.</p>
   <div class="drop rv">
     <div>
       <h2>EasyDrop</h2>
-      <p>Обмен файлами между устройствами в одной сети. Откройте страницу на компьютере, перетащите файлы, и они сохранятся на телефоне. Скачать их можно с любого устройства.</p>
-      <p style="margin:14px 0 26px">Работает через встроенный API приложения: список, загрузка, скачивание и удаление файлов.</p>
-      <a class="btn" href="downloads/EasyDrop.zip" download>Скачать EasyDrop.zip</a>
+      <p data-i18n="drop_p1">Обмен файлами между устройствами в одной сети. Откройте страницу на компьютере, перетащите файлы, и они сохранятся на телефоне. Скачать их можно с любого устройства.</p>
+      <p style="margin:14px 0 26px" data-i18n="drop_p2">Работает на основе возможностей самого приложения: ничего лишнего ставить не нужно.</p>
+      <a class="btn" href="downloads/EasyDrop.zip" download data-i18n="drop_btn">Скачать EasyDrop.zip</a>
     </div>
-    <div class="zone"><div>Бросьте файлы сюда<small>Распакуйте архив в папку Host и запустите проект EasyDrop</small></div></div>
+    <div class="zone"><div><span data-i18n="zone">Бросьте файлы сюда</span><small data-i18n="zone_s">Распакуйте архив в папку Host и запустите проект EasyDrop</small></div></div>
   </div>
 </section>
 
 <section id="download">
-  <h2 class="rv">Скачать</h2>
+  <h2 class="rv" data-i18n="dl_h">Скачать</h2>
   <div class="dl rv">
-    <div class="card sel"><h3>Приложение (APK)</h3><p>Версия 0.1.0 для Android 8.0 и новее. Это debug-сборка: разрешите установку из неизвестных источников.</p><a class="btn main" href="downloads/EasyHost.apk" download>Скачать APK</a></div>
-    <div class="card"><h3>EasyDrop</h3><p>Готовое дополнение для обмена файлами по сети.</p><a class="btn" href="downloads/EasyDrop.zip" download>Скачать ZIP</a></div>
-    <div class="card"><h3>Исходники</h3><p>Проект Android Studio: Kotlin, Jetpack Compose, NanoHTTPD. Лицензию уточняйте в репозитории.</p><a class="btn" href="downloads/EasyHost-source.zip" download>Скачать ZIP</a></div>
+    <div class="card sel"><h3 data-i18n="c1_h">Приложение (APK)</h3><p data-i18n="c1_p">Актуальная сборка для Android. Может понадобиться разрешить установку из неизвестных источников.</p><a class="btn main" href="downloads/EasyHost.apk" download data-i18n="btn_apk">Скачать APK</a></div>
+    <div class="card"><h3>EasyDrop</h3><p data-i18n="c2_p">Готовое дополнение для обмена файлами по сети.</p><a class="btn" href="downloads/EasyDrop.zip" download data-i18n="btn_zip">Скачать ZIP</a></div>
+    <div class="card"><h3 data-i18n="c3_h">Исходники</h3><p data-i18n="c3_p">Проект Android Studio с открытым кодом. Лицензию уточняйте в репозитории.</p><a class="btn" href="downloads/EasyHost-source.zip" download data-i18n="btn_zip">Скачать ZIP</a></div>
   </div>
   <div class="row" style="margin-top:20px">
-    <a class="btn" href="https://rookieenough.github.io/Orion-Data/app/?id=easyhost">Изи Хост в Orion Store</a>
+    <a class="btn" href="https://rookieenough.github.io/Orion-Data/app/?id=easyhost" data-i18n="btn_orion">Изи Хост в Orion Store</a>
   </div>
-  <div class="note rv"><b>Честно о версии 0.1.0.</b> PHP пока не исполняется (сервер отвечает 501). Чат на WebSocket не включён. Сервер работает, пока приложение открыто, поэтому не сворачивайте его во время тестов. Эти функции в планах.</div>
+  <div class="note rv" data-i18n="note"><b>О развитии проекта.</b> Приложение продолжает развиваться, поэтому набор функций и поведение могут меняться от версии к версии. Сервер работает, пока приложение открыто, поэтому не сворачивайте его во время тестов. Актуальные детали и планы смотрите в репозитории.</div>
 </section>
 </div>
 
 <footer>
 <div class="wrap">
-  <p>Изи Хост сделал FronGee521. Проект открыт, идеи и баги приносите в Issues.</p>
+  <p data-i18n="foot">Изи Хост сделал FronGee521. Проект открыт, идеи и баги приносите в Issues.</p>
   <div class="row">
-    <a class="btn" href="https://github.com/FronGee521">Профиль FronGee521</a>
-    <a class="btn" href="https://github.com/FronGee521/EasyHost/">Репозиторий EasyHost</a>
+    <a class="btn" href="https://github.com/FronGee521" data-i18n="foot_prof">Профиль FronGee521</a>
+    <a class="btn" href="https://github.com/FronGee521/EasyHost/" data-i18n="foot_repo">Репозиторий EasyHost</a>
     <a class="btn" href="https://rookieenough.github.io/Orion-Data/app/?id=easyhost">Orion Store</a>
   </div>
 </div>
 </footer>
 
 <script>
-const imgs=document.querySelectorAll('.phone img'),hero=document.getElementById('top'),st=document.getElementById('st');
-let i=0;
-setInterval(()=>{i^=1;imgs.forEach((m,k)=>m.classList.toggle('on',k===i));
-hero.classList.toggle('live',i===1);st.textContent=i?'Сервер работает':'Сервер остановлен'},3600);
+const EN={
+logo:'EasyHost',nav_features:'Features',nav_addons:'Add-ons',nav_download:'Download',
+st0:'Server stopped',st1:'Server running',
+h1:'Your own website on your phone. In a minute.',
+lead:'EasyHost serves HTML, CSS and JavaScript straight from Android. Pick a folder, start the server and open your site on any device on your Wi-Fi network.',
+btn_apk:'Download APK',btn_code:'Code on GitHub',btn_zip:'Download ZIP',btn_orion:'EasyHost on Orion Store',
+phone_label:'App screenshots: server stopped and running',alt_stopped:'EasyHost: server stopped',alt_running:'EasyHost: server running',
+feat_h:'What the app can do',feat_sub:'Everything you need to serve your own sites right from your phone.',
+f1_h:'Static sites',f1_p:'HTML, CSS, JavaScript, images, fonts, audio and video.',
+f2_h:'Folder = project',f2_p:'Pick a root folder: every subfolder with an index.html becomes a separate site.',
+f3_h:'Link for other devices',f3_p:'The app shows your local network address and copies it with one tap.',
+f4_h:'Large files, no lag',f4_p:'Files are streamed and never loaded into memory all at once.',
+f5_h:'Your own port',f5_p:'Choose the port yourself. The folder, project and port are remembered.',
+f6_h:'Safe serving',f6_p:'The server rejects suspicious addresses and stays inside the selected folder.',
+how_h:'Getting started',
+s1_h:'Put your site in a folder',s1_p:'For example, Documents/Host/my-site with an index.html inside.',
+s2_h:'Pick the root folder in the app',s2_p:'Your projects will show up in the list.',
+s3_h:'Start the server',s3_p:'Open the site on this phone, or copy the address for a computer or another phone.',
+sh1_alt:'Main screen',sh1:'Main screen',sh2_alt:'Server running',sh2:'Server running',sh3_alt:'Settings',sh3:'Settings',
+add_h:'Ready-made add-ons',add_sub:'Ready-made sites for EasyHost: download, drop into the folder, run.',
+drop_p1:'File sharing between devices on the same network. Open the page on your computer, drag files in and they are saved to your phone. Download them from any device.',
+drop_p2:'Built on the app’s own capabilities, so there is nothing extra to install.',
+drop_btn:'Download EasyDrop.zip',zone:'Drop files here',zone_s:'Unzip the archive into the Host folder and run the EasyDrop project',
+dl_h:'Download',
+c1_h:'App (APK)',c1_p:'Current build for Android. You may need to allow installs from unknown sources.',
+c2_p:'A ready-made add-on for sharing files over the network.',
+c3_h:'Source code',c3_p:'An open Android Studio project. Check the repository for the license.',
+note:'<b>About the project.</b> The app keeps evolving, so features and behavior may change from version to version. The server runs only while the app is open, so don’t minimize it while testing. See the repository for the latest details and plans.',
+foot:'EasyHost is made by FronGee521. The project is open: bring ideas and bugs to Issues.',
+foot_prof:'FronGee521’s profile',foot_repo:'EasyHost repository',
+title:'EasyHost — local website hosting on Android',
+desc:'Serve HTML, CSS and JS straight from your phone. Open source, no sign-up.'
+};
+const RU={title:document.title,desc:document.querySelector('meta[name=description]').content};
+const sel=(a)=>document.querySelectorAll('['+a+']');
+sel('data-i18n').forEach(e=>RU[e.dataset.i18n]=e.innerHTML);
+sel('data-i18n-alt').forEach(e=>RU[e.dataset.i18nAlt]=e.alt);
+sel('data-i18n-label').forEach(e=>RU[e.dataset.i18nLabel]=e.getAttribute('aria-label'));
+RU.st0='Сервер остановлен';RU.st1='Сервер работает';
+const imgs=document.querySelectorAll('.phone img'),hero=document.getElementById('top'),st=document.getElementById('st'),btn=document.getElementById('lang');
+let lang='ru',i=0;
+const t=k=>(lang==='en'?EN:RU)[k];
+function renderStatus(){st.textContent=t('st'+i);hero.classList.toggle('live',i===1)}
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  sel('data-i18n').forEach(e=>e.innerHTML=t(e.dataset.i18n));
+  sel('data-i18n-alt').forEach(e=>e.alt=t(e.dataset.i18nAlt));
+  sel('data-i18n-label').forEach(e=>e.setAttribute('aria-label',t(e.dataset.i18nLabel)));
+  document.title=t('title');document.querySelector('meta[name=description]').content=t('desc');
+  btn.textContent=l==='ru'?'EN':'RU';
+  btn.setAttribute('aria-label',l==='ru'?'Switch to English':'Переключить на русский');
+  renderStatus();
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+btn.addEventListener('click',()=>setLang(lang==='ru'?'en':'ru'));
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+const start=saved||((navigator.language||'ru').toLowerCase().startsWith('ru')?'ru':'en');
+if(start!=='ru')setLang(start);
+setInterval(()=>{i^=1;imgs.forEach((m,k)=>m.classList.toggle('on',k===i));renderStatus()},3600);
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(n=>io.observe(n));
 </script>
